@@ -1,0 +1,14 @@
+Source: screen-awake
+Section: utils
+Priority: optional
+Maintainer: Screen Awake Contributors <maintainers@example.invalid>
+Build-Depends: debhelper-compat (= 13), cargo, rustc, libgtk-4-dev, libadwaita-1-dev, libdbus-1-dev, pkg-config
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: screen-awake
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: keep the GNOME screen awake
+ Native GTK4/Libadwaita application that inhibits blanking, locking, and idle
+ suspend while enabled, without generating fake input events.

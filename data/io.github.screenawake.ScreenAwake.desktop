@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Screen Awake
+Comment=Keep the screen awake while the application is running
+Exec=screen-awake
+Icon=io.github.screenawake.ScreenAwake
+Terminal=false
+Type=Application
+Categories=Utility;GTK;GNOME;
+Keywords=screen;awake;inhibit;suspend;lock;
+StartupNotify=true

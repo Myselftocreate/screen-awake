@@ -1,0 +1,25 @@
+app-id: io.github.screenawake.ScreenAwake
+runtime: org.gnome.Platform
+runtime-version: '46'
+sdk: org.gnome.Sdk
+command: screen-awake
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --talk-name=org.gnome.SessionManager
+  - --system-talk-name=org.freedesktop.login1
+modules:
+  - name: screen-awake
+    buildsystem: simple
+    build-commands:
+      - cargo build --release
+      - install -Dm755 target/release/screen-awake /app/bin/screen-awake
+      - install -Dm644 data/io.github.screenawake.ScreenAwake.desktop /app/share/applications/io.github.screenawake.ScreenAwake.desktop
+      - install -Dm644 data/icons/hicolor/scalable/apps/io.github.screenawake.ScreenAwake.svg /app/share/icons/hicolor/scalable/apps/io.github.screenawake.ScreenAwake.svg
+      - install -Dm644 data/icons/hicolor/scalable/apps/screen-awake-on.svg /app/share/icons/hicolor/scalable/apps/screen-awake-on.svg
+      - install -Dm644 data/icons/hicolor/scalable/apps/screen-awake-off.svg /app/share/icons/hicolor/scalable/apps/screen-awake-off.svg
+    sources:
+      - type: dir
+        path: ../..

@@ -1,0 +1,38 @@
+[package]
+name = "screen-awake"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "A native GNOME application that keeps the screen awake"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/example/screen-awake"
+
+[features]
+default = ["gui"]
+gui = ["dep:gio", "dep:glib", "dep:gtk", "dep:adw"]
+
+[[bin]]
+name = "screen-awake"
+path = "src/main.rs"
+required-features = ["gui"]
+
+[dependencies]
+async-io = "2.3"
+dirs = "5.0"
+gio = { version = "0.17", optional = true }
+glib = { version = "0.17", optional = true }
+gtk = { package = "gtk4", version = "0.6", features = ["v4_6"], optional = true }
+adw = { package = "libadwaita", version = "0.4", features = ["v1_1"], optional = true }
+ksni = { version = "0.3", default-features = false, features = ["async-io"] }
+serde = { version = "1.0", features = ["derive"] }
+thiserror = "1.0"
+toml = "0.8"
+zbus = "4.4"
+
+[dev-dependencies]
+tempfile = "3.10"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

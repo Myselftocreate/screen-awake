@@ -1,0 +1,10 @@
+Package: screen-awake
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: @ARCH@
+Maintainer: Screen Awake Contributors <maintainers@example.invalid>
+Depends: libgtk-4-1, libadwaita-1-0, libc6, libgcc-s1
+Description: keep the GNOME screen awake
+ Native GTK4/Libadwaita application that inhibits blanking, locking, and idle
+ suspend while enabled, without generating fake input events.
